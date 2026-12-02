@@ -18,7 +18,9 @@ export class Game {
     // UI elements
     this.scoreDisplay = document.querySelector('#score');
     this.levelDisplay = document.querySelector('#level');
+    this.rowDisplay = document.querySelector('#rows');
     this.startBtn = document.querySelector('#start-button');
+    this.startScreen = document.querySelector('#start-screen');
     this.gameOverModal = document.querySelector('#game-over');
     this.pauseModal = document.querySelector('#pause');
     this.playAgainBtn = document.querySelector('#restart-button');
@@ -63,7 +65,7 @@ export class Game {
 
   init() {
     this.startBtn?.addEventListener('click', () => {
-      this.startBtn.style.display = 'none';
+      this.startScreen.style.display = 'none';
       stopStart(this);
     });
 
@@ -237,6 +239,7 @@ export class Game {
     this.current = this.theTetrominoes[this.random][this.currentRotation];
 
     updateScoreDisplay(this);
+    updateRowsDisplay(this);
     hideGameOver(this);
     hidePause(this);
     displayShape(this);

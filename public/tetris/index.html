@@ -24,13 +24,44 @@
         </div>
       </div>
     </div>
-    
+
     <div class="tetris_container">
+    <div class="side-bar">
+      <div id="left-bar">
+        <div>Leaderboard</div>
+        <table>
+          <tbody id="leaderboard-scores">
+            <tr>
+              <td colspan="3">Loading scores...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
       <div class="container">
-        <div id="pause">
+        <!-- <div id="pause" class="pause-btn"> -->
+        <div id="pause" >
             Paused
         </div>
-        <button id="start-button">Start</button>
+        <div id="start-screen">
+          <div id="start-button">
+              click here to<br>start building
+          </div>
+          <div id="controls-container">
+            Controls
+            <table class="controls-table">
+              <tbody id="controls">
+                <tr><td>Up :</td><td>&thinsp;rotate</td></tr>
+                <tr><td>Left/Right :</td><td>&thinsp;move</td></tr>
+                <tr><td>Down :</td><td>&thinsp;accelerate</td></tr>
+                <tr><td>Space :</td><td>&thinsp;pause</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="grid">
           <div></div>
           <div></div>
@@ -243,66 +274,48 @@
           <div class="bottom-row"></div>
           <div class="bottom-row"></div>
         </div>
+
       </div>
 
-      <div>
+      <div class="side-bar">
 
-        <div class="button-container">
-        <div class="mini-grid">
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-        
-          <div class="">
-            <!-- <button id="pause-button">Pause</button> -->
-            Space : pause
+        <div id="right-bar">
+
+          <div class="mini-grid">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
           </div>
-            <div class="">
-              Up : rotate
-            </div>
-              <div class="">
-                Left/Right : move
+
+          <div class="game-stats">
+              <div class="stat">
+                <span>Score</span>
+                <span id="score">0</span>
               </div>
-                <div class="">
-             Down : drop
-          </div>
-            <div class="button">Score:<span id="score">0</span></div>
-            <p>Level: <span id="level">0</span></p>
+              <div class="stat">
+                <span>Level</span>
+                <span id="level">0</span>
+              </div>
+              <div class="stat">
+                <span>Rows</span>
+                <span id="rows">0</span>
+              </div>
+            </div>
         </div>
-        <div id="leaderboard">
-  <h2>Leaderboard</h2>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Rank</th>
-        <th>Player</th>
-        <th>Score</th>
-      </tr>
-    </thead>
-    <tbody id="leaderboard-scores">
-      <tr>
-        <td colspan="3">Loading scores...</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-
+      
       </div>
     </div>
   </body>

@@ -59,6 +59,7 @@ async function displayLeaderboard() {
     const player = document.createElement('td');
     const score = document.createElement('td');
 
+    rank.classList.add('order');
     rank.textContent = String(index + 1);
     player.textContent = entry.player_name ?? 'Anonymous';
     score.textContent = String(entry.score ?? 0);

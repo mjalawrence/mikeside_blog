@@ -37,6 +37,7 @@ export function addScore(game) {
   game.rowsCleared += linesCleared;
 
   game.scoreDisplay.textContent = game.score;
+  game.rowDisplay.textContent = game.rowsCleared;
 
   // Level progression is based on total rows cleared, not score
   levelUp(game);

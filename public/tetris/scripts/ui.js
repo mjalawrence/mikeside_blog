@@ -21,6 +21,10 @@ export function updateScoreDisplay(game) {
   if (game.scoreDisplay) game.scoreDisplay.textContent = String(game.score);
 }
 
+export function updateRowsDisplay(game) {
+  if (game.rowDisplay) game.rowDisplay.textContent = String(game.rowsCleared);
+}
+
 export function showGameOver(game) {
   if (game.gameOverModal) game.gameOverModal.style.display = 'flex';
   if (game.pauseModal) game.pauseModal.style.display = 'none';
