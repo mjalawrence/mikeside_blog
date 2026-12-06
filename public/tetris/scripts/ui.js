@@ -26,6 +26,7 @@ export function updateRowsDisplay(game) {
 }
 
 export function showGameOver(game) {
+  if (game.submitOptions && game.score > 0) game.submitOptions.style.display = 'flex';
   if (game.gameOverModal) game.gameOverModal.style.display = 'flex';
   if (game.pauseModal) game.pauseModal.style.display = 'none';
 }
@@ -48,4 +49,5 @@ export function hideStartButton(game) {
 
 export function hideGameOver(game) {
   if (game.gameOverModal) game.gameOverModal.style.display = 'none';
+  if (game.submitOptions) game.submitOptions.style.display = 'none';
 }

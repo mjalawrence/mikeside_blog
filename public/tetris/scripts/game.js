@@ -2,7 +2,7 @@ import { getTetrominoes, getUpNextTetrominoes } from './tetrominoes.js';
 import { draw, undraw, isValidPosition, isOccupied, isAtLeftEdge, isAtRightEdge } from './board.js';
 import { addScore } from './scoring.js';
 import { prepareScore } from './leaderboard.js';
-import { displayShape, hideGameOver, hidePause, showGameOver, updateScoreDisplay } from './ui.js';
+import { displayShape, hideGameOver, hidePause, showGameOver, updateScoreDisplay, updateRowsDisplay } from './ui.js';
 import { stopStart } from './controls.js';
 import { CONFIG } from './config.js';
 
@@ -22,6 +22,8 @@ export class Game {
     this.startBtn = document.querySelector('#start-button');
     this.startScreen = document.querySelector('#start-screen');
     this.gameOverModal = document.querySelector('#game-over');
+    this.submitOptions = document.querySelector('#submit-options');
+    this.nameInput = document.querySelector('#name');
     this.pauseModal = document.querySelector('#pause');
     this.playAgainBtn = document.querySelector('#restart-button');
     this.submitButton = document.querySelector('#submit-score');
@@ -129,7 +131,6 @@ export class Game {
     draw(this.squares, this.current, this.currentPosition, this.random);
     displayShape(this);
     this.gameOver();
-    console.log('speed', this.speed);
   }
 
   moveLeft() {
@@ -208,7 +209,6 @@ export class Game {
 
     this.stopTimers();
     this.gameDuration = Math.floor((Date.now() - this.gameStartTime) / 1000);
-    console.log(`Game duration: ${this.gameDuration} seconds`);
     this.nextRandom = 0;
     this.gameFinished = true;
     this.gamePaused = false;
@@ -246,6 +246,14 @@ export class Game {
     draw(this.squares, this.current, this.currentPosition, this.random);
 
     this.timerId = setInterval(() => this.moveDown(), this.speed);
+
+    // Refresh submitted score buttons
+    this.submitButton.style.pointerEvents = '';
+    this.submitButton.textContent = 'Submit Score';
+    this.submitButton.classList.remove('disabled');
+    this.nameInput.disabled = false;
+    this.scoreSubmitting = false;
+    this.scoreSubmitted = false;
   }
 
   stopTimers() {

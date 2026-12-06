@@ -52,6 +52,10 @@ body {
   margin-bottom: 30px;
 }
 
+#start-button:hover {
+  border: 3px solid transparent;
+}
+
 #controls-container {
   text-align: center;
   border: 3px white solid;
@@ -100,49 +104,19 @@ td {
   display: none;
   position: absolute;
   color: white;
-
   top: 45%;
   left: 37%;
 }
 
-#game-over {
-  z-index: 1;
-  display: none;
-  background: hsla(206, 7%, 20%, 0.5);
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  /* opacity: 0.5; */
-  /* display: flex; */
-  align-items: center;
-  justify-content: center;
-}
-
-.game-over-modal {
-  /* opacity: 1; */
-  width: 350px;
-  /* top: 23%;
-  left: 8%; */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: rgb(132, 125, 113);
-  padding: 30px;
-}
-
-.game-over-options {
-  width: 90%;
-}
-
 .side-bar {
-  width: 250px;
+  width: 260px;
 }
 
 #left-bar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+  /* width: 100%; */
   min-height: 50%;
   border: 5px white solid;
   padding-top: 10px;
@@ -194,24 +168,10 @@ td {
   align-items: center;
   width: 80px;
   margin-top: 15px;
+  padding: 5px 0;
   border: 5px white solid;
   background: rgb(79, 105, 130);
   color: white;
-}
-
-.score-form {
-  display: flex;
-  flex-direction: column;
-}
-
-.form-field {
-  text-align: center;
-  margin: 10px;
-}
-
-#restart-button {
-  margin-top: 20px;
-  width: 100%;
 }
 
 .grid {
@@ -229,10 +189,113 @@ td {
   width: 20px;
 }
 
-.tetromino {
-  background-color: blue;
+/* .tetromino {
+  background-color: blue; */
+/* } */
+
+/* .button {
+  margin-top: 10px;
+} */
+
+#game-over {
+  z-index: 1;
+  display: none;
+  background: hsla(206, 7%, 20%, 0.5);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
 }
 
-.button {
+.game-over-modal {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  border: 5px solid white;
+  background-color: rgba(214, 111, 0, 0.8);
+  color: white;
+  text-align: center;
+}
+
+.game-over-title {
+  text-align: center;
+  font-size: 50px;
+  padding-bottom: 25px;
+}
+
+#submit-options {
+  display: none;
+}
+
+.submit-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* margin: 10px; */
+}
+
+#name {
+  width: 100%;
+  text-align: center;
+  margin-top: 4px;
+  display: flex;
+  font-size: 20px;
+}
+
+#submit-score {
   margin-top: 10px;
+  width: 50%;
+  cursor: pointer;
+  background: rgb(79, 105, 130);
+}
+
+.score-message {
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 8px;
+  min-height: 1.2em;
+}
+
+.score-message.success {
+  color: #4caf50;
+}
+
+.score-message.error {
+  color: #e05252;
+}
+
+.game-over-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.game-over-btn {
+  border: 2px white solid;
+  padding: 5px;
+}
+
+.game-over-btn:hover {
+  border: 2px transparent solid;
+  /* border: 2px white solid; */
+}
+
+#restart-button {
+  text-decoration: none;
+  margin-top: 10px;
+  width: 50%;
+  cursor: pointer;
+  background-color: rgb(180, 28, 28);
 }

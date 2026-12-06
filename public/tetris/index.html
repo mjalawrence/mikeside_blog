@@ -11,17 +11,15 @@
 
     <div id="game-over">
       <div class="game-over-modal">
-        <h2>Game Over</h2>
-        <div class="game-over-options">
-          <div class="score-form"> 
-            <div class="form-field">
-              <label for="name">Name:</label>
-              <input type="text" id="name" name="name">
-            </div>
-            <button id="submit-score" type="button">Submit Score</button>
+        <div class="game-over-title">Game Over</div>
+        <div id="submit-options" class="submit-options">
+          <div class="form-field">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" maxlength="15" required>
           </div>
-          <button id="restart-button">Play again</button>
+          <div id="submit-score" class="game-over-btn">Submit Score</div>
         </div>
+        <div id="restart-button" class="game-over-btn">Play again</div>
       </div>
     </div>
 
