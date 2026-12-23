@@ -23,7 +23,7 @@ async function submitScore(results) {
 
 async function getLeaderboard() {
   try {
-    const { data, error } = await supabaseClient.from('scores').select('player_name, score, created_at').order('score', { ascending: false }).limit(10);
+    const { data, error } = await supabaseClient.from('scores').select('player_name, score, created_at').order('score', { ascending: false }).limit(15);
 
     if (error) {
       console.error('Error retrieving leaderboard:', error);
@@ -60,7 +60,7 @@ async function displayLeaderboard() {
     const score = document.createElement('td');
 
     rank.classList.add('order');
-    rank.textContent = String(index + 1);
+    rank.textContent = String(index + 1) + '.';
     player.textContent = entry.player_name ?? 'Anonymous';
     score.textContent = String(entry.score ?? 0);
 

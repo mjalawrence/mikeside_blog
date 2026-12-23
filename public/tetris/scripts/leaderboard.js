@@ -9,7 +9,11 @@ export async function submitGameScore(results, game) {
       game.submitButton.textContent = 'Submitted';
       game.submitButton.classList.add('disabled');
 
-      await window.displayLeaderboard();
+      try {
+        await window.displayLeaderboard();
+      } catch (error) {
+        console.error('Leaderboard refresh failed:', error);
+      }
     } else {
       game.submitButton.textContent = 'Failed - Retry';
     }
