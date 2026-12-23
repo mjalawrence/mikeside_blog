@@ -1,0 +1,97 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+
+// import { getCollection } from "astro:content";
+// `≤`;
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+---
+
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+
+  <body>
+    <Header />
+    <main>
+
+      <article>
+        <div class="main_body">
+          <div class="image_cont">
+            <div class="entry_banner">
+              <h1 class="entry_title">2D Tour</h1>
+            </div>
+
+
+            <div class="panorama_container">
+              <div class="panorama" id="panorama">
+                <img src="../../../public/images/misc/panorama.png" draggable="false"/>
+              </div>
+            </div>
+
+            <div> 
+              Grab and drag left or right to see the rest of the spot
+            </div>
+
+            <div> 
+              Snapshot from 30th August 2026
+            </div>
+
+          </div>
+        </div>
+
+        <Footer />
+      </article>
+    </main>
+  </body>
+</html>
+
+
+
+<script>
+  const container = document.getElementById('panorama');
+
+  if (container) {
+    let isDragging = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    // Start centred
+    const centerImage = () => {
+      container.scrollLeft = (container.scrollWidth - container.clientWidth) / 2;
+    };
+
+    const image = container.querySelector('img');
+
+    // if (image?.complete) {
+    //   centerImage();
+    // } else {
+    //   image?.addEventListener('load', centerImage);
+    // }
+    centerImage();
+
+    container.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      scrollStart = container.scrollLeft;
+      container.setPointerCapture(e.pointerId);
+    });
+
+    container.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+
+      const distance = e.clientX - startX;
+      container.scrollLeft = scrollStart - distance;
+    });
+
+    container.addEventListener('pointerup', () => {
+      isDragging = false;
+    });
+
+    container.addEventListener('pointercancel', () => {
+      isDragging = false;
+    });
+  }
+</script>
