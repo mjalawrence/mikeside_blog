@@ -633,3 +633,43 @@ body {
 		border: 5px solid white;
 		margin: 0 10px;
 	}
+
+    /* .panorama {
+        max-height: 100vh;
+        overflow-x: scroll;
+    } */
+    
+    .panorama_container {
+        width: 95%;
+        margin-top: 30px;
+        /* padding: 50px 0; */
+        /* padding-left: 50px;
+        padding-right: 50px; */
+        /* background-color: red; */
+        /* margin: 50px; */
+    }
+    
+
+
+    #panorama {
+        background-color: rgb(114, 114, 114);
+        /* width: 100%; */
+        height: 70vh;
+        overflow-x: auto;
+        overflow-y: hidden;
+        cursor: grab;
+        touch-action: pan-y;
+    }
+
+    #panorama:active {
+        cursor: grabbing;
+    }
+
+    #panorama img {
+        height: 100%;
+        width: auto;
+        max-width: none;
+        display: block;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
