@@ -8,7 +8,7 @@ import { getCollection } from "astro:content";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import Lightbox from "../components/LightBox.astro";
 
-const posts = (await getCollection("blog")).sort((a, b) => a.data.buildDate.valueOf() - b.data.buildDate.valueOf());
+const posts = (await getCollection("blog")).sort((a, b) => a.data.finishedDate.valueOf() - b.data.finishedDate.valueOf());
 import ImageCarousel from "../components/ImageCarousel.astro";
 
 const images = [
@@ -97,43 +97,50 @@ const images = [
 
     <!-- <Lightbox /> -->
     <div class="home_body">
+      
       <div class="home-text">
         <div class="home-introduction">
           <!-- <h1 class="intro-title">Welcome</h1> -->
-          <div class="intro-sentence">Mikeside is a DIY skate park in Neepsend, Sheffield.</div>
-          <div class="intro-sentence">It is a community project using reclaimed materials and funded by donations.</div>
-          <div class="intro-sentence">Started 16th August 2025.</div>
+          <div class="intro-sentence">Mikeside is a DIY skate park located on a pedestrianised road along the river Don in Neepsend, Sheffield.</div>
+          <div class="intro-sentence">It is a community project started August 2025 using reclaimed materials and funded by donations.</div>
         </div>
-
-        <div class="entry_item_list">
-          <p class="entry_header">Blog</p>
-          <div class="blog-container">
-            <p>Learn more about what went into building it:</p>
-
-            Sort by:
-            <select id="sort-select" class="custom-select">
-              <option id="buildSort" value="buildDate" selected>Timeline</option>
-              <option id="pubSort" value="pubDate">Published Recently</option>
-            </select>
-            <ol id="post-list">
-              {
-                posts.map((post) => (
-                  <li class="entry_point" data-pubdate={post.data.pubDate.valueOf()} data-builddate={post.data.buildDate.valueOf()}>
-                    <a class="entry_item" href={`/blog/${post.id}/`}>
-                      {post.data.title}
-                    </a>
-                  </li>
-                ))
-              }
-            </ol>
+        
+        <div class="big_home_container">
+          <div class="entry_item_list">
+            <p class="entry_header">Blog</p>
+            <div class="blog-container">
+  
+              Sort by:
+              <select id="sort-select" class="custom-select">
+                <option id="finishedSort" value="finishedDate" selected>Chronology</option>
+                <option id="pubSort" value="publishedDate">Published Recently</option>
+              </select>
+              
+              <ol id="post-list">
+                {
+                  posts.map((post) => (
+                    <li class="entry_point" data-publishedDate={post.data.publishedDate.valueOf()} data-finishedDate={post.data.finishedDate.valueOf()}>
+                      <a class="entry_item" href={`/blog/${post.id}/`}>
+                        {post.data.title}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
           </div>
-        </div>
+          <div class="home-image-container">
+            <!-- <div class="home-introduction">
+              <div class="intro-sentence">Mikeside is a DIY skate park in Neepsend, Sheffield.</div>
+              <div class="intro-sentence">It is a community project using reclaimed materials and funded by donations.</div>
+              <div class="intro-sentence">Started 16th August 2025.</div>
+              </div> -->
+              <ImageCarousel images={images} gallery="rod-curb" />
+              <!-- <img class="home_image" src="../../public/images/home/the_wall.PNG" /> -->
+            </div>
+          </div>
       </div>
 
-      <div class="home-image-container">
-        <ImageCarousel images={images} gallery="rod-curb" />
-        <!-- <img class="home_image" src="../../public/images/home/the_wall.PNG" /> -->
-      </div>
     </div>
     <script type="module" src="../../public/scripts/post-sort.js"></script>
   </body>

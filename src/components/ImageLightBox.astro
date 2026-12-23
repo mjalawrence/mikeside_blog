@@ -1,9 +1,9 @@
 ---
-const { src, alt, gallery } = Astro.props;
+const { src, alt, gallery, class: imageClass  } = Astro.props;
 ---
 
 <img
-  class="zoomable"
+  class:list={['zoomable', imageClass]}
   src={src}
   alt={alt}
   data-lightbox-src={src}

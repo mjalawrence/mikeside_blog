@@ -27,7 +27,7 @@ const allPosts = await getCollection('blog');
 
 const sortedPosts = allPosts.sort(
 	(a, b) =>
-		a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
+		a.data.finishedDate.valueOf() - b.data.finishedDate.valueOf()
 );
 
 const currentIndex = sortedPosts.findIndex(
@@ -40,6 +40,8 @@ const nextPost = sortedPosts[currentIndex + 1];
 
 <BlogPost 
 	{...post.data}
+  id={post.id}
+  posts={sortedPosts}
 	previousPost={previousPost}
 	nextPost={nextPost}
 >

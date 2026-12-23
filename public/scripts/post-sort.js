@@ -1,33 +1,21 @@
-
 const list = document.getElementById('post-list');
 
 function sortBy(attr) {
-
   if (!list) return;
 
   const items = [...list.children];
 
-  if (attr === 'builddate') {
-    items.sort(
-      (a, b) =>
-        Number(a.dataset.builddate) - Number(b.dataset.builddate)
-    );
-  } else if (attr === 'pubdate') {
-    items.sort(
-      (a, b) =>
-        Number(b.dataset.pubdate) - Number(a.dataset.pubdate)
-    );
+  if (attr === 'finishedDate') {
+    items.sort((a, b) => Number(a.dataset.finishedDate) - Number(b.dataset.finishedDate));
+  } else if (attr === 'publishedDate') {
+    items.sort((a, b) => Number(b.dataset.publishedDate) - Number(a.dataset.publishedDate));
   }
 
   list.replaceChildren(...items);
 }
 
-document.getElementById("sort-select").value = "buildDate";
+document.getElementById('sort-select').value = 'finishedDate';
 
-document
-  .getElementById('pubSort')
-  ?.addEventListener('click', () => sortBy('pubdate'));
+document.getElementById('pubSort')?.addEventListener('click', () => sortBy('publishedDate'));
 
-document
-  .getElementById('buildSort')
-  ?.addEventListener('click', () => sortBy('builddate'));
+document.getElementById('finishedSort')?.addEventListener('click', () => sortBy('finishedDate'));

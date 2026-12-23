@@ -1,16 +1,16 @@
 ---
 title: "Rod's Revenge"
-description: "Journal entry"
-buildDate: 2026-06-21
-pubDate: 2026-08-29
+description: 'Journal entry'
+startDate: 2026-06-14
+finishedDate: 2026-07-09
+publishedDate:
+# updatedDate:
 obNumber: 11
 ---
 
-import ImageLightBox from "../../components/ImageLightBox.astro";
+import ImageLightBox from '../../components/ImageLightBox.astro';
 
 <div id="blog_content">
-    
-  <div class="image_cont">
 
     <h2 class="subheader">{`
       The Lower Rods Curb Reborn
@@ -177,7 +177,7 @@ import ImageLightBox from "../../components/ImageLightBox.astro";
     <div class="carousel">
       <ImageLightBox src="/images/rod_curb/postcon/wrapped.jpeg" gallery="wrapped" />
       {/* <ImageLightBox src="/images/rod_curb/postcon/wrapped2.jpeg" gallery="wrapped" /> */}
-      <ImageLightBox src="/images/rod_curb/postcon/footsteps.jpeg" gallery="backfill" />
+      <ImageLightBox src="/images/rod_curb/postcon/footsteps.jpeg" gallery="wrapped" />
     </div>
 
     <p class="journal_entry">{`
@@ -249,9 +249,9 @@ import ImageLightBox from "../../components/ImageLightBox.astro";
     </div>
 
     <div class="carousel">
-      <ImageLightBox src="/images/rod_curb/painted/done_end.jpeg" gallery="backfill" />
+      <ImageLightBox src="/images/rod_curb/painted/done_end.jpeg" gallery="done" />
       {/* <ImageLightBox src="/images/rod_curb/painted/done_full.jpeg" gallery="backfill" /> */}
-      <ImageLightBox src="/images/rod_curb/painted/done_full2.jpeg" gallery="backfill" />
+      <ImageLightBox src="/images/rod_curb/painted/done_full2.jpeg" gallery="done" />
       {/* <ImageLightBox src="/images/rod_curb/painted/done_full3.jpeg" gallery="backfill" /> */}
     </div>
 
@@ -268,8 +268,18 @@ import ImageLightBox from "../../components/ImageLightBox.astro";
     This has been a Lower Rods, Beeside, Mikeside production.
     `}</p>
 
-    <ImageLightBox src="/images/rod_curb/postcon/wear.jpeg"/>
 
+    <h2 class="subheader">1st September 2026 Wear Check</h2>
+
+    <div class="carousel">
+      <ImageLightBox src="/images/rod_curb/worn/close_side2.jpeg" gallery="worn" />
+      <ImageLightBox src="/images/rod_curb/worn/end.jpeg" gallery="worn" />
+      <ImageLightBox src="/images/rod_curb/worn/close_side.jpeg" gallery="worn" />
+      <ImageLightBox src="/images/rod_curb/worn/side.jpeg" gallery="worn" />
+      <ImageLightBox src="/images/rod_curb/worn/above.jpeg" gallery="worn" />
+      <ImageLightBox src="/images/rod_curb/worn/close.jpeg" gallery="worn" />
     </div>
+
+    <ImageLightBox src="/images/rod_curb/worn/james_feeble.jpeg" gallery="worn" />
 
 </div>
