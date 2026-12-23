@@ -1,27 +1,35 @@
 ---
-title: "First Build"
-description: "Journal entry"
-buildDate: 2025-08-16
-pubDate: 2026-06-15
-updatedDate: 2026-06-18
+title: 'First Build'
+description: 'Journal entry'
+# startDate:
+finishedDate: 2025-08-16
+publishedDate:
+# updatedDate:
 obNumber: 1
 ---
 
-import ImageLightBox from "../../components/ImageLightBox.astro";
+import ImageLightBox from '../../components/ImageLightBox.astro';
 
 <div id="blog_content">
-    
-    <div class="image_cont">
         
-        <h2 class="subheader">{`
-          Day 1 - August 16th 2025
-        `}</h2>
+        <div class="prelude">
+
+          <h2 class="subheader">{`
+            Prelude
+          `}</h2>
+
+         <p class="">{`
+            Brickside was ended on 25th July after 10 productive months. We went literally over the road to another wasteland that was badly fly tipped and started clearing the vegetation and organising rubble. It was a poor substitute for what we'd had days before but there was drive to make the best of it. However, after a few weeks of effort we learnt that the land was owned by the same people as Brickside and most likely any attempt to build on it would meet the same fate.
+        `}</p>
+        </div>
+
+
+        <ImageLightBox src="/images/first_build/firstday_road.jpeg" />
 
         <p class="journal_entry">{`
             The desperate burst of effort at Otherside was doomed to be a deadend. I had planned to start building there on Saturday but on Thursday night I had noticed signs of the inevitable. With no intention to put money into a lost cause, I moped for the morning wondering what to do and eventually decided to scope out a pedestrianised road 1/2 a mile up river that I'd heard Pat mention in the past.
         `}</p>
 
-        <ImageLightBox src="/images/first_build/firstday_road.jpeg" />
 
         <p class="journal_entry">{`
             I went down for a reccy, saw the existing retaining wall and the soft tarmac and the road barrier already down there asking to be backfill and decided to send it. I hauled 75 red bricks from Brickside in my car and set up the formers.
@@ -88,6 +96,5 @@ import ImageLightBox from "../../components/ImageLightBox.astro";
         </div>
 
         <img class="landscape_image" src="../../../public/images/first_build/nextday/con_next_far_left.jpeg" />
-    </div>
 
 </div>

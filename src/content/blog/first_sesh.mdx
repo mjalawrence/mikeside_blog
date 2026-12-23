@@ -1,32 +1,75 @@
 ---
-title: "First Session"
-description: "Journal entry"
-buildDate: 2025-09-07
-pubDate: 2026-06-19
+title: 'First Session'
+description: 'Journal entry'
+# startDate:
+finishedDate: 2025-09-07
+publishedDate:
 ---
 
-import ImageLightBox from "../../components/ImageLightBox.astro";
+import ImageLightBox from '../../components/ImageLightBox.astro';
 
 <div id="blog_content">
-    
-  <div class="image_cont">
 
     <p class="journal_entry">{`
-      Return of the bricks
+        First Sesh
      `}</p>
 
     <div class="carousel">
+      <ImageLightBox class="landscape" src="/images/first_sesh/choms/choms.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/choms/alley.jpg" />
     </div>
 
     <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/bank2curb/ed_50.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ed_502.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ed_close.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ed_close2.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/ste_sugarcane.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/choms/welsh_lads.jpg" />
     </div>
 
-    <ImageLightBox src="/images/first_sesh/bank2curb/jen_carve.jpg" />
-    <ImageLightBox src="/images/first_sesh/bank2curb/john_smith.jpg" />
+    <div class="carousel">
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/john_smith.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox src="/images/first_sesh/bank2curb/ste_hurricane.jpg" />
+      <ImageLightBox src="/images/first_sesh/bank2curb/ste_hurricane2.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/ste_hurricane3.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/ste_nose.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox src="/images/first_sesh/bank2curb/ste_nose2.jpg" />
+      <ImageLightBox src="/images/first_sesh/qp/ste_push.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox src="/images/first_sesh/bank2curb/wannop_fscrook.jpg" />
+      <ImageLightBox src="/images/first_sesh/bank2curb/wannop_wax.jpg" />
+      <ImageLightBox src="/images/first_sesh/bank2curb/wannop_fscrook2.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox src="/images/first_sesh/bank2curb/mike_502.jpg" />
+      <ImageLightBox src="/images/first_sesh/bank2curb/mike_crook.jpg" />
+    </div>
+
+    <div class="carousel">
+      {/* <ImageLightBox src="/images/first_sesh/bank2curb/mike_lip.jpg" /> */}
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/mike_lip2.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/mike_tail.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox src="/images/first_sesh/bank2curb/jen_carve.jpg" />
+      <ImageLightBox src="/images/first_sesh/bank2curb/ed_close.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/ed_50.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/bank2curb/ed_502.jpg" />
+    </div>
+      {/* <ImageLightBox src="/images/first_sesh/bank2curb/ed_close2.jpg" /> */}
 
     <div class="carousel">
       <ImageLightBox src="/images/first_sesh/bank2curb/max_fscrook.jpg" />
@@ -35,46 +78,24 @@ import ImageLightBox from "../../components/ImageLightBox.astro";
       <ImageLightBox src="/images/first_sesh/bank2curb/max_nosegrind.jpg" />
     </div>
 
-    <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/bank2curb/mike_502.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/mike_crook.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/mike_lip.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/mike_lip2.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/mike_tail.jpg" />
-    </div>
-
-    <ImageLightBox src="/images/first_sesh/choms/welsh_lads.jpg" />
 
     <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/bank2curb/ste_hurricane.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ste_hurricane2.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ste_hurricane3.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ste_nose.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ste_nose2.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/ste_sugarcane.jpg" />
-      <ImageLightBox src="/images/first_sesh/qp/ste_push.jpg" />
-    </div>
-
-    <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/bank2curb/wannop_fscrook.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/wannop_fscrook2.jpg" />
-      <ImageLightBox src="/images/first_sesh/bank2curb/wannop_wax.jpg" />
-    </div>
-
-    <ImageLightBox src="/images/first_sesh/choms/choms.jpg" />
-
-    <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/choms/ledge_seat2.jpg" />
-      <ImageLightBox src="/images/first_sesh/choms/ledge_seat3.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/choms/ledge_seat2.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/choms/ledge_seat3.jpg" />
       {/* <ImageLightBox src="/images/first_sesh/choms/ledge_seat.jpg" />
       <ImageLightBox src="/images/first_sesh/choms/ledge_seat4.jpg" /> */}
     </div>
 
-    <ImageLightBox src="/images/first_sesh/choms/alley.jpg" />
+    <ImageLightBox class="landscape" src="/images/first_sesh/qp/qp_vibe.jpg" />
 
     <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/qp/luke_5.0.jpg" />
-      <ImageLightBox src="/images/first_sesh/qp/luke_nosegrind2.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/qp/ste_5.0.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/qp/mike_5.02.jpg" />
+    </div>
+
+    <div class="carousel">
+      <ImageLightBox src="/images/first_sesh/qp/mike_50.jpg" />
+      <ImageLightBox src="/images/first_sesh/qp/max_crook2.jpg" />
     </div>
 
 
@@ -85,21 +106,11 @@ import ImageLightBox from "../../components/ImageLightBox.astro";
     </div>
 
     <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/qp/mike_50.jpg" />
-      <ImageLightBox src="/images/first_sesh/qp/max_crook2.jpg" />
-    </div>
-
-    <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/qp/mike_5.02.jpg" />
-      <ImageLightBox src="/images/first_sesh/qp/mike_floor.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/qp/luke_nosegrind2.jpg" />
+      <ImageLightBox class="landscape" src="/images/first_sesh/qp/luke_5.0.jpg" />
     </div>
 
 
-    <div class="carousel">
-      <ImageLightBox src="/images/first_sesh/qp/qp_vibe.jpg" />
-    <ImageLightBox src="/images/first_sesh/qp/ste_5.0.jpg" />
-    </div>
-
-  </div>
+      {/* <ImageLightBox src="/images/first_sesh/qp/mike_floor.jpg" /> */}
 
 </div>
