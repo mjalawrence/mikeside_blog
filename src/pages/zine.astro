@@ -1,0 +1,48 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+
+// import { getCollection } from "astro:content";
+// `≤`;
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import ImageLightBox from '../components/ImageLightBox.astro';
+import Lightbox from "../components/LightBox.astro";
+---
+
+
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+
+  <body>
+    <Header />
+    <Lightbox />
+    <main>
+
+      <article>
+        <div class="main_body">
+          <div class="image_cont">
+            <div class="entry_banner">
+              <h1 class="entry_title">Mikedrop Issue #1</h1>
+            </div>
+
+
+            <div id="zine_container">
+
+                <ImageLightBox src="/images/zine/cover.png"  gallery="zine"/>
+                <ImageLightBox class="landscape" src="/images/zine/page1-2.png" gallery="zine" />
+                <ImageLightBox class="landscape" src="/images/zine/page3-4.png" gallery="zine" />
+                <ImageLightBox class="landscape" src="/images/zine/page5-6.png" gallery="zine" />
+                <ImageLightBox src="/images/zine/back-cover.png" gallery="zine" />
+            </div>
+            </div>
+            </div>
+
+        <Footer />
+      </article>
+    </main>
+
+  </body>
+</html>
