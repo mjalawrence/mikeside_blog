@@ -61,9 +61,6 @@ const { title, description, startDate, finishedDate, publishedDate, updatedDate,
             </div>
           </div>
           <slot />
-        </div>
-      </article>
-    </main>
     <footer class="post-footer">
       <div class="date">
         {
@@ -108,7 +105,10 @@ const { title, description, startDate, finishedDate, publishedDate, updatedDate,
       </nav>
     </footer>
 
-    <Footer />
+  </div>
+</article>
+<Footer />
+    </main>
   </body>
 </html>
 
