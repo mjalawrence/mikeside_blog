@@ -2,7 +2,7 @@ import { getTetrominoes, getUpNextTetrominoes } from './tetrominoes.js';
 import { draw, undraw, isValidPosition, isOccupied, isAtLeftEdge, isAtRightEdge } from './board.js';
 import { addScore } from './scoring.js';
 import { prepareScore } from './leaderboard.js';
-import { displayShape, hideGameOver, hidePause, showGameOver, updateScoreDisplay, updateRowsDisplay } from './ui.js';
+import { displayShape, hideGameOver, hidePause, showGameOver, updateScoreDisplay, updateRowsDisplay, updateLevelDisplay } from './ui.js';
 import { stopStart } from './controls.js';
 import { CONFIG } from './config.js';
 
@@ -240,6 +240,7 @@ export class Game {
 
     updateScoreDisplay(this);
     updateRowsDisplay(this);
+    updateLevelDisplay(this);
     hideGameOver(this);
     hidePause(this);
     displayShape(this);
