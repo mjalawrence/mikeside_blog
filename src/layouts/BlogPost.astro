@@ -48,70 +48,79 @@ const { title, description, startDate, finishedDate, publishedDate, updatedDate,
 
                 <div id="dropdown_menu" class="dropdown_menu">
                   <ul>
-                    {posts.map((post) => (
-                      <li>
-                        <a class="blog_nav_link" href={`/blog/${post.id.replace(/\.mdx?$/, '')}/`}>
-                          {post.data.title}
-                        </a>
-                      </li>
-                    ))}
+                    {posts.map((post) => {
+                      return (
+                        <li>
+                          <a
+                            class:list={[
+                              "blog_nav_link",
+                              { current: post.id === id }
+                            ]}
+                            href={`/blog/${post.id.replace(/\.mdx?$/, '')}/`}
+                            aria-current={post.id === id ? "page" : undefined}
+                            data-current={post.id === id ? "true" : undefined}
+                          >
+                            {post.data.title}
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
             </div>
           </div>
           <slot />
-    <footer class="post-footer">
-      <div class="date">
-        {
-          publishedDate && (
-            <div class="last-updated-on">
-              Published on <FormattedDate date={publishedDate} />
+          <footer class="post-footer">
+            <div class="date">
+              {
+                publishedDate && (
+                  <div class="last-updated-on">
+                    Published on <FormattedDate date={publishedDate} />
+                  </div>
+                )
+              }
+              {
+                updatedDate && (
+                  <div class="last-updated-on">
+                    Last updated on <FormattedDate date={updatedDate} />
+                  </div>
+                )
+              }
             </div>
-          )
-        }
-        {
-          updatedDate && (
-            <div class="last-updated-on">
-              Last updated on <FormattedDate date={updatedDate} />
-            </div>
-          )
-        }
-      </div>
-      <nav class="post-navigation">
-        {
-          previousPost && (
-            <div class="post-links previous-post">
-              <div class="nav-chapter">Previous Chapter:</div>
-              <a class="post-link-name" href={`/blog/${previousPost.id}`}>
-                {previousPost.data.title}
-              </a>
-            </div>
-          )
-        }
+            <nav class="post-navigation">
+              {
+                previousPost && (
+                  <div class="post-links previous-post">
+                    <div class="nav-chapter">Previous Chapter:</div>
+                    <a class="post-link-name" href={`/blog/${previousPost.id}`}>
+                      {previousPost.data.title}
+                    </a>
+                  </div>
+                )
+              }
 
-        <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"> ↑ </button>
+              <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"> ↑ </button>
 
-        {
-          nextPost && (
-            <div class="post-links next-post">
-              <div class="nav-chapter">Next Chapter:</div>
-              <a class="post-link-name" href={`/blog/${nextPost.id}`}>
-                {nextPost.data.title}
-              </a>
-            </div>
-          )
-        }
-      </nav>
-    </footer>
+              {
+                nextPost && (
+                  <div class="post-links next-post">
+                    <div class="nav-chapter">Next Chapter:</div>
+                    <a class="post-link-name" href={`/blog/${nextPost.id}`}>
+                      {nextPost.data.title}
+                    </a>
+                  </div>
+                )
+              }
+            </nav>
+          </footer>
 
-  </div>
-</article>
-<Footer />
+        </div>
+      </article>
+      <Footer />
     </main>
   </body>
 </html>
-
 
 <script>
   const navigation = document.querySelector(".blog-navigation");
@@ -122,12 +131,20 @@ const { title, description, startDate, finishedDate, publishedDate, updatedDate,
     const isOpen = dropdown?.classList.toggle("show");
 
     button.setAttribute("aria-expanded", String(isOpen));
+
+    if (isOpen) {
+      const currentArticle = dropdown?.querySelector('[data-current="true"]');
+
+      currentArticle?.scrollIntoView({
+        block: "center",
+        behavior: "instant"
+      });
+    }
   });
 
   // Close when clicking outside
   document.addEventListener("click", (event) => {
-
-    if (!navigation?.contains(event.target as Node)) {
+    if (!navigation?.contains(event.target)) {
       dropdown?.classList.remove("show");
       button?.setAttribute("aria-expanded", "false");
     }
